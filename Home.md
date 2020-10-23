@@ -14,5 +14,14 @@
 ### Follow the setup wiki 
 https://github.com/the-boring-company/eryx/wiki 
 
+### Configure SSH for session
+> eval $(ssh-agent)
+
+> ssh-add 
+
+> git pull 
+
 ### Do npm install for OpenMCT
+> cd /home/boring/eryx/data-system/telemetry-interface
+
 > npm install
