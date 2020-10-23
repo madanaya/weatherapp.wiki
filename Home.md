@@ -23,5 +23,7 @@ https://github.com/the-boring-company/eryx/wiki
 
 ### Do npm install for OpenMCT
 > cd /home/boring/eryx/data-system/telemetry-interface
-
 > npm install
+
+### Login to pubsub machine fails
+ssh boring@172.16.202.11 ( password is . )
