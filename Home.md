@@ -10,3 +10,9 @@
 > ssh -vT git@github.com
 
 ( Enter passphrase - boring for prompt )
+
+### Follow the setup wiki 
+https://github.com/the-boring-company/eryx/wiki 
+
+### Do npm install for OpenMCT
+> npm install
