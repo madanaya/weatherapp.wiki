@@ -107,4 +107,6 @@ Name = "staging"            # Name of the instance
 ```
 ( Don't forget to add After Postgres Service like Pubsub staging )
 
+# Setup Postgres
+ALTER USER postgres WITH password 'L00p@Tbc!!'
 
