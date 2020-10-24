@@ -1,4 +1,6 @@
 ### Generate SSH Key to configure for GIT
+#### Note: Machine used is 18.04
+
 > ssh-keygen 
 ( passphrase - boring )
 
@@ -33,6 +35,7 @@ Removed the Google authentication, so works !!
 
 The order of service -> Postgres -> Pubsub -> Archivist
 ### Pubsub configuration
+* bazel build //data-system:pubsub
 * Build pubsub and save it in /tbc/pubsub
 * Configure config.toml as below
 
@@ -73,5 +76,9 @@ Address = "/tbc/archivist/archivist.sock"    # Address and port of the remote br
 MsgBuffer = 10000                       # Message buffer to remote broker
 UseTLS = false                          # Use TLS when connecting to server
 ```
-# Don't forget to add the After command
+
+( Don't forget to add the After command )
+
+# Build Archivist 
+* bazel build //data-system:archivist
 
