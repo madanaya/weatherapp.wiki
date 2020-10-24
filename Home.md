@@ -27,3 +27,6 @@ https://github.com/the-boring-company/eryx/wiki
 
 ### Login to pubsub machine fails
 ssh boring@172.16.202.11 ( password is . )
+
+### Open MCT
+Removed the Google authentication, so works !!
