@@ -7,6 +7,9 @@
 ### Install GIT
 > sudo apt install git
 
+### Install Wget
+> sudo apt -y install vim bash-completion wget
+
 
 ### Configure SSH access
 > ssh -vT git@github.com
