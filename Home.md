@@ -30,3 +30,49 @@ ssh boring@172.16.202.11 ( password is . )
 
 ### Open MCT
 Removed the Google authentication, so works !!
+
+The order of service -> Postgres -> Pubsub -> Archivist
+### Pubsub configuration
+* Build pubsub and save it in /tbc/pubsub
+* Configure config.toml as below
+
+```
+# Dev toml configuration for running PubSub locally
+
+# Statistics reporting
+Site = "development"                    # Site where broker is located
+BrokerName = "dev-broker"               # Name of broker
+StatInterval = 10                       # Interval in which to report statistics (seconds)
+
+# TCP TLS Listener settings
+[[TcpTlsListener]]
+Enabled = false
+Network = "tcp4"                        # Network the server should listen on.
+Address = ":8081"                       # Address and port the server should bind to.
+TxMsgBufferSize = 1000                  # Size of client transmitt buffer
+UseTLS = false                          # Use TLS to secure connections
+
+# UDP Listener settings
+[[UdpListener]]
+Network = "udp4"                        # Network the server should listen on.
+Address = ":8080"                       # Address and port the server should bind to.
+TxMsgBufferSize = 1000                  # Size of client transmitt buffer
+
+# WebSocket Listener settings
+[[WebSocketListener]]
+TxMsgBufferSize = 1000                  # Size of client transmitt buffer
+Address = ":8082"                       # Address and port the server should bind to.
+UseTLS = false                          # Use TLS to encrypt the WebSocket connection
+AllowPublish = true                     # Allow or ignore messages published by WebSocket clients
+VerifyGoogleJWT = false                 # Authenticate WebSocket connections using Google's JWT
+
+# Forwarding connection to remote broker
+[[ForwardingConnection]]
+Network = "unix"                        # Network of remote broker
+Address = "/tbc/archivist/archivist.sock"    # Address and port of the remote broker
+MsgBuffer = 10000                       # Message buffer to remote broker
+UseTLS = false                          # Use TLS when connecting to server
+```
+
+
+
