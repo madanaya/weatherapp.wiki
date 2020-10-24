@@ -123,3 +123,20 @@ https://docs.timescale.com/latest/getting-started/installation
 > sudo apt -y install postgresql-12 postgresql-client-12
 
 ```
+
+## Install timescaledb extension
+```
+> sudo add-apt-repository ppa:timescale/timescaledb-ppa
+> sudo apt-get update
+> sudo apt install timescaledb-postgresql-12
+
+This can be done by editing the config file at: /etc/postgresql/12/main/postgresql.conf
+and adding 'timescaledb' to the list in the shared_preload_libraries config.
+	# Modify postgresql.conf:
+	shared_preload_libraries = 'timescaledb'
+
+Another way to do this, if not preloading other libraries, is with the command:
+	echo "shared_preload_libraries = 'timescaledb'" >> /etc/postgresql/12/main/postgresql.conf 
+
+
+```
