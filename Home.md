@@ -140,3 +140,25 @@ Another way to do this, if not preloading other libraries, is with the command:
 
 
 ```
+# Add OpenMCT Service
+
+```
+[Unit]
+Description=OpenMCT telemetry
+After=archivist.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=1
+User=boring
+WorkingDirectory=/home/boring/eryx/data-system/telemetry-interface
+ExecStart=/usr/bin/env npm start -- --port 8080 --postgresql postgresql://postgres:L00P@Tbc!!@localhost/telem --nxUser boringtv@boringcompany.com --nxPassword "!!Television2Watch!!"
+
+[Install]
+WantedBy=multi-user.target
+
+```
+
+* Probably have to add IpTable to route http traffic, install nginx server / apache
