@@ -37,7 +37,7 @@ ssh boring@172.16.202.11 ( password is . )
 Removed the Google authentication, so works !!
 
 The order of service -> Postgres -> Pubsub -> Archivist
-### Pubsub configuration
+# Build Pubsub
 * bazel build //data-system:pubsub
 * Build pubsub and save it in /tbc/pubsub
 * Configure config.toml as below
@@ -84,4 +84,27 @@ UseTLS = false                          # Use TLS when connecting to server
 
 # Build Archivist 
 * bazel build //data-system:archivist
+* Add config.toml
+
+```
+# Archivist configuration
+
+## Connection options
+Network = "unix"
+Address = "/tbc/archivist/archivist.sock"
+
+## Database options
+TargetDB = "postgres://postgres:postgres@localhost/telem"
+
+## Processing options
+NumWorkers = 4              # Number of concurrent decoders at each stage of the pipeline
+QueueSize = 75              # Maximum queue size before flushing
+QueueInterval = 3000        # Time interval between flushing queues (ms)
+
+## Statistics
+StatisticsInterval = 1000   # Statistics reporting interval (ms)
+Name = "staging"            # Name of the instance
+```
+( Don't forget to add After Postgres Service like Pubsub staging )
+
 
