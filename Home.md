@@ -73,6 +73,5 @@ Address = "/tbc/archivist/archivist.sock"    # Address and port of the remote br
 MsgBuffer = 10000                       # Message buffer to remote broker
 UseTLS = false                          # Use TLS when connecting to server
 ```
-
-
+# Don't forget to add the After command
 
