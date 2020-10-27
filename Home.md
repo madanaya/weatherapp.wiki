@@ -139,6 +139,8 @@ Another way to do this, if not preloading other libraries, is with the command:
 	echo "shared_preload_libraries = 'timescaledb'" >> /etc/postgresql/12/main/postgresql.conf 
 
 
+
+
 ```
 # Add OpenMCT Service
 
