@@ -37,7 +37,7 @@ ssh boring@172.16.202.11 ( password is . )
 Removed the Google authentication, so works !!
 
 The order of service -> Postgres -> Pubsub -> Archivist
-# Build Pubsub
+# Setup Pubsub
 * bazel build //data-system:pubsub
 * Build pubsub and save it in /tbc/pubsub
 * Configure config.toml as below
@@ -82,7 +82,7 @@ UseTLS = false                          # Use TLS when connecting to server
 
 ( Don't forget to add the After command )
 
-# Build Archivist 
+# Setup Archivist 
 * bazel build //data-system:archivist
 * Add config.toml
 
@@ -124,7 +124,7 @@ https://docs.timescale.com/latest/getting-started/installation
 
 ```
 
-## Install timescaledb extension
+### Install timescaledb extension
 ```
 > sudo add-apt-repository ppa:timescale/timescaledb-ppa
 > sudo apt-get update
@@ -139,11 +139,27 @@ Another way to do this, if not preloading other libraries, is with the command:
 	echo "shared_preload_libraries = 'timescaledb'" >> /etc/postgresql/12/main/postgresql.conf 
 
 
+```
+# Setup RFID
+```
+[Unit]
+Description=RFID Bridge
+After=pubsub.service
+StartLimitIntervalSec=0
 
+[Service]
+Type=simple
+Restart=always
+RestartSec=1
+User=boring
+WorkingDirectory=/tbc/rfid
+ExecStart=/usr/bin/env /tbc/rfid/rfid /tbc/rfid/config-loop.toml
+
+[Install]
+WantedBy=multi-user.target
 
 ```
-# Add OpenMCT Service
-
+# Setup OpenMCT
 ```
 [Unit]
 Description=OpenMCT telemetry
